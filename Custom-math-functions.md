@@ -19,3 +19,26 @@
 Сейчас всё это лишь в промежуточной, сырой версии, впоследствии я хочу исключить всю возню с файлами парсера.
 Предполагается, что программист сможет вызывать метод по типу InitializeFunctions(), куда сможет передавать свой словарь с функциями, словарь будет заключать пару ИМЯ : УКАЗАТЕЛЬ НА ФУНКЦИЮ. 
 Ваша функция, само собой, должна будет иметь такую сигнатуру: double (double)
+
+
+## Parser processing of your functions.
+
+If you are cramped within 15 standard complex functions:
+"arcctg", "arctg", "acos", "asin", "ctg", "tg", "sqrt", "sin", "cos", "cth", "lg", "ln", "sh "," ch "," th "
+You can add your own.
+
+## How to do it?
+- First, open the SimpleMathParser.h file and find the string vector Functions on line 32
+- Due to flaws in version 1.3, adding is a bit complicated: add the name of your function (which the parser will process) into the vector.
+- As you can see, the built-in functions go in decreasing order of the name length. This is due to that flaw. To avoid collisions, I recommend that you do not violate this order when adding your own function.
+- Important! You are guaranteed to have problems if the name of your function contains at the beginning or in the middle the name of one of the already added functions (an exception if the name is at the end, like here: "Cos" and "aCos"). This defect will be fixed in the next version. If this rule is neglected, a situation may arise when the parser recognizes the following line: "ctg (x)" as "c * tg (x)".
+- After adding the name, you need to go to the .hpp file, and then find the smp :: Function_Oper :: getResult (double x) method on line 763.
+- By analogy with what is already written there, add: else if (Functions [i] == "YOUR_FUNCTION")
+- In this block you can describe any manipulations with the argument of your function.
+- The function argument can be obtained via: sub_opers [0] -> getResult (x)
+- Important! Inside your code block should be return with the final value.
+
+## What will happen in the future?
+Now all this is only in the intermediate, raw version, later I want to exclude all the fuss with the parser files.
+It is assumed that the programmer will be able to call a method of the type InitializeFunctions (), where he can transfer his dictionary with functions, the dictionary will enclose a pair of NAME: INDEX FOR FUNCTION.
+Your function, of course, will have to have this signature: double (double)
