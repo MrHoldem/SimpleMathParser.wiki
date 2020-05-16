@@ -1,7 +1,6 @@
-Welcome to the SimpleMathParser wiki!
+RU/EN
 
-
-Базовая информация для использования:
+### Базовая информация для использования:
 
 ## #Кратко про выражения для парсера:
 - Выражения могут содержать (а могут и не содержать) переменную (по умолчанию - х), константы (установленные по умолчанию и персонально вами), функции (как стандартные вроде sqrt, так и те, что вы сами добавите по своему желанию), скобки, базовые математические операции (+ - * /) и действительные числа. 
@@ -19,3 +18,20 @@ Welcome to the SimpleMathParser wiki!
 - Для получения результата обработки выражения, необходимо вызвать метод getResult(). Если в вашем выражении присутствовал неизвестный x, то вы можете передать в качестве аргумента его значение. В случае, если вы этого не сделаете, будет использовано поле x_value внутри класса Expression. Вы можете изменить значение x_value с помощью метода setXValue().
 
 
+
+### Basic information to use:
+
+## # Briefly about expressions for the parser:
+- Expressions may or may not contain a variable (the default is x), constants (set by default and personalized by you), functions (both standard ones like sqrt, and those you add as you wish), brackets , basic mathematical operations (+ - * /) and real numbers.
+- There are no special conditions for the design of the expression, between the characters can be any number of spaces at your discretion. It is also not necessary to place multiplication signs around letters and brackets: the entries << 2x ^ 2 + x (11 + x) >> and << 2 * x ^ 2 + x * (11 + x) >> are identical.
+- The case of letters matters: a and A will be considered two different values.
+- Inappropriate characters like '?' will be automatically deleted before processing.
+- It is important that the expressions are correct! It is not allowed, say, a different number of opening and closing brackets. If the parser considers the expression incorrect, it will throw an exception of the InvalidExpression type: public std :: exception.
+
+## #How to work:
+- All classes are in the smp (Simple Math Parser) namespace.
+- Before starting to use it is recommended to call the InitializeConstants () method (see "Custom constants").
+- The main class that you will work with is Expression.
+You can pass a string with the expression you are interested in to its constructor, you can also install / reinstall the expression using the setExpression () method.
+- Important! Calling the setExpression () method, or setting the expression through the constructor, is slower than other operations, so it is not advisable to use it in critical places of the program
+- To get the result of processing the expression, you must call the getResult () method. If unknown x was present in your expression, then you can pass its value as an argument. If you do not, the x_value field inside the Expression class will be used. You can change the value of x_value using the setXValue () method.
