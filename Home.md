@@ -22,16 +22,16 @@ RU/EN
 ### Basic information to use:
 
 ## # Briefly about expressions for the parser:
-- Expressions may or may not contain a variable (the default is x), constants (set by default and personalized by you), functions (both standard ones like sqrt, and those you add as you wish), brackets , basic mathematical operations (+ - * /) and real numbers.
-- There are no special conditions for the design of the expression, between the characters can be any number of spaces at your discretion. It is also not necessary to place multiplication signs around letters and brackets: the entries << 2x ^ 2 + x (11 + x) >> and << 2 * x ^ 2 + x * (11 + x) >> are identical.
+- Expressions may or may not contain a variable (the default is x), constants (set by default and personalized by you), functions (both standard ones like sqrt, and those you add as you wish), brackets , basic mathematical operations (+ - * / ^) and real numbers.
+- There are no special conditions for the design of the expression, between the characters can be any number of spaces at your discretion. It is also not necessary to place multiplication signs around letters and brackets: the entries << 2x ^ 2 + x (11 + x) >> and << 2 • x ^ 2 + x • (11 + x) >> are identical.
 - The case of letters matters: a and A will be considered two different values.
 - Inappropriate characters like '?' will be automatically deleted before processing.
 - It is important that the expressions are correct! It is not allowed, say, a different number of opening and closing brackets. If the parser considers the expression incorrect, it will throw an exception of the InvalidExpression type: public std :: exception.
 
 ## #How to work:
 - All classes are in the smp (Simple Math Parser) namespace.
-- Before starting to use it is recommended to call the InitializeConstants () method (see "Custom constants").
 - The main class that you will work with is Expression.
 You can pass a string with the expression you are interested in to its constructor, you can also install / reinstall the expression using the setExpression () method.
 - Important! Calling the setExpression () method, or setting the expression through the constructor, is slower than other operations, so it is not advisable to use it in critical places of the program
 - To get the result of processing the expression, you must call the getResult () method. If unknown x was present in your expression, then you can pass its value as an argument. If you do not, the x_value field inside the Expression class will be used. You can change the value of x_value using the setXValue () method.
+- Important! In addition to the line with the expression, the constructor takes two more parameters. You, as the user of the class, should not touch them, as this may disrupt the operation of the class.
