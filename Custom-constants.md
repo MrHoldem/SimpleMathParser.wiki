@@ -1,6 +1,6 @@
 # EN/RU
 
-#EN
+# EN
 
 ## Adding your own constants
 
@@ -19,7 +19,7 @@ Allows you to add one new (or override the old) constant. Convenient in that it 
 It will reset all your constants (there won't even be those that are by default).
 
 
-#RU
+# RU
 ## Добавление собственных констант
 
 ### Библиотека позволяет вам настраивать константы в программе, вы можете добавлять свои либо же переопределять встроенные отдельно для каждого экземпляра класса Expression.
