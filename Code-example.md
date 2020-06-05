@@ -1,4 +1,4 @@
-`#include <iostream>
+```#include <iostream>
 #include "SimpleMathParser.hpp" 
 
 using namespace std;
@@ -125,4 +125,4 @@ double Factorial(double x) //Custom realization of factorial
 		return N_factroial(x); //Factorial for natural number or zero
 
 	return gamma(x + 1); //Factorial for float
-}`
+}```
